@@ -1,0 +1,130 @@
+---
+title: "Transcriptomic Identification of Resistance-Associated Biomarkers in TCGA Breast Cancer"
+author: "Humera"
+output:
+  html_document: default
+  pdf_document: default
+---
+
+# Introduction
+
+Breast cancer therapeutic resistance remains a major challenge in oncology.  
+This study aimed to identify transcriptomic biomarkers and pathways associated with resistant phenotypes in TCGA-BRCA RNA-seq data.
+
+# Methods
+
+## Data Acquisition
+- TCGA-BRCA RNA-seq data downloaded using TCGAbiolinks.
+
+## Differential Expression Analysis
+- DESeq2 used for Resistant vs Sensitive comparison.
+- Significant DEGs defined as padj < 0.05 and |log2FC| > 1.
+
+## Functional Enrichment
+- GO enrichment using enrichGO()
+- KEGG GSEA using gseKEGG()
+- Hallmark GSEA using MSigDB Hallmark gene sets
+- Enrichr used for pathway cross-validation
+
+## Survival Analysis
+- Kaplan–Meier and Cox regression performed for top 20 DEGs.
+
+# Results
+
+## Differential Expression
+
+Differential expression analysis identified **4,507 significant differentially expressed genes (DEGs)** between resistant and sensitive breast cancer samples (adjusted p-value < 0.05, |log2FC| > 1), indicating substantial transcriptomic differences associated with resistance phenotype.
+
+## Volcano Plot
+
+```{r echo=FALSE, out.width='70%'}
+knitr::include_graphics("results/figures/volcano_plot.png")
+```
+
+## Heatmap of Top Differentially Expressed Genes
+
+```{r echo=FALSE, out.width='70%'}
+knitr::include_graphics("results/figures/heatmap_top50.png")
+```
+
+## Enriched Pathways
+
+Integrated pathway enrichment analyses revealed activation of proliferative and replication-associated pathways in resistant tumors, including:
+
+- Cell Cycle
+- DNA Replication
+- MYC Targets
+- E2F Targets
+- G2M Checkpoint
+- Mitotic Spindle
+- mTORC1 Signaling
+- Oxidative Phosphorylation
+- Unfolded Protein Response
+
+Enrichr-based pathway enrichment using upregulated resistance-associated genes further validated the enrichment of proliferative signaling programs, including mitotic cell cycle regulation, FOXM1 transcriptional network, PLK1 signaling, Aurora B signaling, and DNA replication pathways. The concordance between Enrichr, KEGG GSEA, and Hallmark analyses strengthens confidence in the identified resistance-associated proliferative signature.
+
+These findings suggest resistant tumors exhibit hyperproliferative and metabolically adaptive transcriptional programs.
+
+## GO Enrichment Analysis
+
+```{r echo=FALSE, out.width='70%'}
+knitr::include_graphics("results/figures/GO_dotplot.png")
+```
+
+## KEGG GSEA Analysis
+
+```{r echo=FALSE, out.width='70%'}
+knitr::include_graphics("results/figures/KEGG_GSEA_dotplot.png")
+```
+
+## Hallmark GSEA Analysis
+
+```{r echo=FALSE, out.width='70%'}
+knitr::include_graphics("results/figures/Hallmark_GSEA_dotplot.png")
+```
+
+## Prognostic Biomarkers
+
+Kaplan–Meier survival and Cox proportional hazards analyses of the top 20 resistance-associated genes identified **CDC25A** as the most significant prognostic biomarker.
+
+- **CDC25A:** HR = 3.33, p = 0.0246
+
+Additional genes demonstrating supportive prognostic trends included:
+
+- TTK: HR = 1.91, p = 0.163
+- RAD51AP1: HR = 1.64, p = 0.280
+- CDCA8: HR = 1.71, p = 0.236
+
+These findings suggest that elevated expression of cell-cycle regulatory genes may contribute to poor clinical outcomes in resistant breast cancer.
+
+## Kaplan–Meier Survival Analysis of CDC25A
+
+```{r echo=FALSE, out.width='70%'}
+knitr::include_graphics("results/figures/KM_CDC25A.png")
+```
+
+# Discussion
+
+Resistant breast cancer samples demonstrated enrichment of proliferative and replication-associated programs, indicating hyperproliferative resistance phenotypes.  
+CDC25A emerged as a candidate prognostic biomarker linked to adverse survival.
+
+# Conclusion
+
+This integrative transcriptomic analysis identified proliferation-driven resistance signatures and CDC25A as a potential resistance-associated prognostic biomarker in breast cancer.
+
+# References
+
+1. Colaprico A, Silva TC, Olsen C, et al. TCGAbiolinks: An R/Bioconductor package for integrative analysis of TCGA data. *Nucleic Acids Research.* 2016;44(8):e71.  
+   (Package version used: TCGAbiolinks 2.30.4)
+
+2. Love MI, Huber W, Anders S. Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2. *Genome Biology.* 2014;15(12):550.  
+   (Package version used: DESeq2 1.42.1)
+
+3. Yu G, Wang LG, Han Y, He QY. clusterProfiler: An R package for comparing biological themes among gene clusters. *OMICS.* 2012;16(5):284–287.  
+   (Package version used: clusterProfiler 4.10.1)
+
+4. Kassambara A, Kosinski M, Biecek P. survminer: Drawing Survival Curves using 'ggplot2'. R package version 0.5.2.  
+
+5. Kolde R. pheatmap: Pretty Heatmaps. R package version 1.0.13.  
+
+6. Yu G. enrichplot: Visualization of Functional Enrichment Result. R package version 1.22.0.
